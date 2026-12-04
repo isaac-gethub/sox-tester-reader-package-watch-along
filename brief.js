@@ -1,4 +1,4 @@
-(function(){window.WB=window.D30P||{};window.WB_MAP={1:[0,1,1,2,2,3]};
+(function(){window.WB=window.D30P||{};window.WB_MAP={1:[0,1,1,2,2,3],2:[0,1,2,3],3:[0,1,2,3],4:[0,1,2,3],5:[0,1,2,3]};
 function applyBrief(d){var b=window.WB[d.n];if(d.briefed||!b)return;d.briefed=true;var SIM=window.SIM,id='bf'+d.n,L=['The picture','Why it matters','What to keep in mind'];
  var map=(window.WB_MAP||{})[d.n];
  d.steps.forEach(function(s,i){s.aud=i+1;var k=map?map[i]:Math.min(b.plan.length-1,Math.floor(i*b.plan.length/d.steps.length));var p=b.plan[k];if(p){s.whyT=p[0];s.why=p[1]}});
