@@ -64,7 +64,7 @@ function home(){for(var k in window.WD.days)window.applyBrief(window.WD.days[k])
  $('dl').innerHTML=h;[].forEach.call($('dl').querySelectorAll('button[data-d]'),function(b){b.onclick=function(){openDay(+b.dataset.d)}});show('vDays')}
 function openDay(n){DAY=window.WD.days[n];$('dt').textContent=dlabel(n)+': '+DAY.title;
  $('sl').innerHTML=DAY.steps.map(function(s,i){return '<button data-i="'+i+'">'+(s.aud===0?'Background':s.aud+'. '+s.title)+'</button>'}).join('');
- [].forEach.call($('sl').querySelectorAll('button'),function(b){b.onclick=function(){loadStep(+b.dataset.i,true)}});show('vPlay');fit();setTimeout(fit,50);loadStep(0,false)}
+ [].forEach.call($('sl').querySelectorAll('button'),function(b){b.onclick=function(){loadStep(+b.dataset.i,true)}});show('vPlay');window.scrollTo(0,0);fit();setTimeout(fit,50);loadStep(0,false)}
 function fit(){var box=$('stagebox'),wr=document.querySelector('.wrap').clientWidth-4,top=box.getBoundingClientRect().top+window.scrollY,avail=window.innerHeight-top-12,s=Math.max(.4,Math.min(1,wr/960,avail/560));$('stage').style.transform='scale('+s+')';box.style.width=(960*s)+'px';box.style.height=(560*s)+'px'}
 window.onresize=fit;
 function loadStep(i,play){saveNote();SI=i;var st=DAY.steps[i];PLAYING=false;AUD.pause();T=0;
