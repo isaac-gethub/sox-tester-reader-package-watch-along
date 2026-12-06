@@ -1,7 +1,8 @@
 /* SOX Tester Watch-Along: offline support. Bump V to force phones to refresh the app files. */
-var V='soxwa-shell-v1',AUD='soxwa-audio-v1',CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+var V='soxwa-shell-v8',AUD='soxwa-audio-v1',CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 var SHELL=['./','index.html','world.js','sim.js','sim.css','prereq.js','brief.js','manifest.json','icon-192.png','icon-512.png'];
 for(var i=1;i<=25;i++){var n=('0'+i).slice(-2);SHELL.push('d'+n+'.js');SHELL.push('audio/cues_d'+n+'.json')}
+SHELL.push('module2_brief.js');[26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41].forEach(function(i){SHELL.push('d'+i+'.js');SHELL.push('audio/cues_d'+i+'.json')});
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return Promise.all(SHELL.concat([CDN]).map(function(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(r.ok)return c.put(u,r)}).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('soxwa-shell-')===0&&k!==V}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 function ranged(req,res){var h=req.headers.get('range');if(!h)return res;var m=/bytes=(\d+)-(\d*)/.exec(h);if(!m)return res;
