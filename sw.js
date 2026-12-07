@@ -1,5 +1,5 @@
 /* SOX Tester Watch-Along: offline support. Bump V to force phones to refresh the app files. */
-var V='soxwa-shell-v9',AUD='soxwa-audio-v1',CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+var V='soxwa-shell-v10',AUD='soxwa-audio-v1',CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 var SHELL=['./','index.html','world.js','sim.js','sim.css','prereq.js','brief.js','manifest.json','icon-192.png','icon-512.png'];
 for(var i=1;i<=25;i++){var n=('0'+i).slice(-2);SHELL.push('d'+n+'.js');SHELL.push('audio/cues_d'+n+'.json')}
 SHELL.push('module2_brief.js');[26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41].forEach(function(i){SHELL.push('d'+i+'.js');SHELL.push('audio/cues_d'+i+'.json')});
