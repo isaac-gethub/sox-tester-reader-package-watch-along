@@ -12,7 +12,7 @@ screens:{
 pops:{},
 steps:[
 {title:'Write the data request',do:'Write a data request: what data you need, from which system, for which period, in which format, by when. Be specific so the client cannot misread it.',acts:[{go:'f1',say:'Day four. Route two: the client sends the data. A vague request gets the wrong file.'},
- {type:{f:'q1',s:'User master list from the production system, all users with status and lock date.'},say:'What data, and from which system.'},
+ {type:{f:'q1',s:'Employee list from the SAP production system: every employee with hire date, department and status.'},say:'What data, and from which system.'},
  {type:{f:'q2',s:'1 January to 31 December 2026.'},say:'The period.'},
  {type:{f:'q3',s:'Excel file, one sheet, with column headings. Please send by Friday 11 December.'},say:'The format, and a date. Be specific so the client cannot misread it.'}]},
 {title:'Validate before testing',do:'Receive the practice file. Before testing, validate it: check the record count against what the client said, the date range, the columns, and blank or duplicate rows.',acts:[{go:'f2',say:'The file arrives. Do not start testing yet.'},
@@ -28,4 +28,5 @@ steps:[
 {title:'Complete the practice workbook',do:'Complete the Day 4 practice workbook.',acts:[{go:'f4',hl:['r0','r1','r2'],say:'Complete the workbook: the request, the validation, and the issues list.'},
  {hl:['r3'],say:'Then show it to your instructor.'}]}
 ]};
+/*SAPSRC: where the file comes from in SAP*/(function(d){var S={"x_easy": {"kind": "shot", "src": "SX-02_193_start"}, "x_16t": {"kind": "shot", "src": "SX-01_191_type_tcode", "box": [56, 50, 232, 40]}, "x_16": {"kind": "shot", "src": "SX-01_192_stop_screen", "box": [252, 202, 388, 40]}, "x_usr": {"kind": "shot", "src": "R5-01_PA0000"}},A={"1": {"t": "Validate before testing", "a": [{"go": "x_easy", "say": "Before the file arrives, know where the client gets it. In SAP, an employee list comes from the H R tables. Start on SAP Easy Access."}, {"go": "x_16t", "say": "In the command field, type slash n S E sixteen N, and press Enter."}, {"go": "x_16", "say": "In Table, type P A, and four zeros, and press Enter. That is the H R actions table, which records hires and leavers."}, {"go": "x_usr", "say": "It holds the personnel number, the dates and the status. The department comes from a second table, P A zero zero zero one. The client executes, and exports the list. If you know the source, you can tell when a file is not what you asked for."}]}};for(var k in S){if(d.screens[k])throw new Error("screen clash "+k);d.screens[k]=S[k]}for(var i in A){var st=d.steps[i];if(st.title!==A[i].t)throw new Error("step moved "+i);st.acts=A[i].a.concat(st.acts)}})(day);
 window.WD.days[4]=day;if(window.SIM)window.SIM.add(day);})();
