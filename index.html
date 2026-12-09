@@ -24,6 +24,7 @@ textarea{width:100%;min-height:90px;padding:9px;border:1px solid #8aa0ba;border-
 .offl{background:#f3f7fc;border:1px solid #c9d3df;border-radius:8px;padding:10px 12px;margin:8px 0 12px}.offl .btn{margin:6px 8px 0 0}#dlbar{height:8px;background:#d5dde8;border-radius:4px;margin:8px 0 2px}#dlbar i{display:block;height:8px;background:#1e8a4c;border-radius:4px;width:0}
 .hide{display:none}#endc{background:#e3f4e8;border:1px solid #86c99b;border-radius:8px;padding:10px 14px;margin-top:6px;font-size:15px}#endc button{margin:6px 8px 0 0}.ctl button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:600px){.wrap{padding:8px}.ctl button{padding:10px 11px;font-size:14px}}
+body.demo .notecard{display:none}.big{font-size:18px;padding:14px 26px;background:#e8710a}.dcard{border:1px solid #c9d3df;border-radius:10px;padding:12px 14px;margin:10px 0;background:#fff}.dcard h3{margin:0 0 4px;font-size:16px}.dcard p{margin:0 0 8px;font-size:14px;color:#3d4757}.cta{display:inline-block;background:#e8710a;color:#fff;text-decoration:none;border-radius:6px;padding:10px 18px;font-size:15px;font-weight:700;margin:6px 8px 0 0}
 </style></head><body>
 <header><b>SOX Tester Watch-Along</b><span id="who"></span></header>
 <div class="wrap">
@@ -39,7 +40,7 @@ textarea{width:100%;min-height:90px;padding:9px;border:1px solid #8aa0ba;border-
 <div id="bar"><i id="pf"></i></div><div id="cap"></div><div id="endc" class="hide"></div></div>
 <div id="stagebox"><div id="stage" class="sim"></div></div>
 <div class="do" id="doo"></div><div class="steps" id="sl"></div>
-<div class="card" style="margin-top:12px"><b>Your notes for this step</b><textarea id="nt" placeholder="Type your notes here. They are saved to your account."></textarea><span class="note" id="ns"></span></div>
+<div class="card notecard" style="margin-top:12px"><b>Your notes for this step</b><textarea id="nt" placeholder="Type your notes here. They are saved to your account."></textarea><span class="note" id="ns"></span></div>
 <p class="note">Simulated practice files with invented data. Do the same steps yourself in Excel on your own practice files.</p></div>
 </div>
 </div>
@@ -53,6 +54,8 @@ function show(v){['vLogin','vDays','vPlay'].forEach(function(x){$(x).classList.t
 var LSU='soxwa_user';
 function remember(u){try{if(u&&u.id)localStorage.setItem(LSU,JSON.stringify({id:u.id,email:u.email}))}catch(e){}}
 function remembered(){try{return JSON.parse(localStorage.getItem(LSU)||'null')}catch(e){return null}}
+var DEMO=location.search.indexOf('demo=1')>-1,DEMOD=[3,12,14],ENROL='https://tibgrcprof.com/enrol/sox-watch-along';if(DEMO)document.body.className='demo';
+function unlockAudio(){try{AUD.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAABErAAABAAgAZGF0YQAAAAA=';var p=AUD.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function init(){try{SB=supabase.createClient(CFG.url,CFG.key)}catch(e){SB=null}
  if(location.search.indexOf('demo=1')>-1){USER={email:'demo'};home();return}
  function fallback(){var u=remembered();if(u){USER=u;home();return true}return false}
@@ -62,7 +65,7 @@ function init(){try{SB=supabase.createClient(CFG.url,CFG.key)}catch(e){SB=null}
 function home(){for(var k in window.WD.days)window.applyBrief(window.WD.days[k]);$('who').innerHTML=(USER.email||'')+' <button id="so">Sign out</button>';$('so').onclick=function(){try{localStorage.removeItem(LSU)}catch(e){}var p=SB?SB.auth.signOut():null;if(p&&p.then)p.then(function(){location.reload()},function(){location.reload()});else location.reload()};offUi();flushNotes();
  function hasSap(d){for(var k in d.screens)if(d.screens[k].kind==='shot')return true;return false}var SAPB='<span style="display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:#e8f1fb;color:#0b5cad;font-size:12px;font-weight:700;white-space:nowrap">SAP screens</span>';
  var h='<div class="note" style="margin:0 0 10px">'+SAPB+' marks the lessons that show real SAP screens.</div>';for(var n=1;n<=41;n++){var d=window.WD.days[n];if(n===26)h+='<div class="note" style="margin:14px 0 6px"><b>Module 2: the next skills employers ask for</b></div>';h+=d?'<button data-d="'+n+'"><b>'+dlabel(n)+'</b> &middot; '+d.title+' <span class="note">('+(d.steps.length-1)+' steps + briefing)</span>'+(hasSap(d)?SAPB:'')+'</button>':'<button class="soon" disabled>'+dlabel(n)+' &middot; coming soon</button>'}
- $('dl').innerHTML=h;[].forEach.call($('dl').querySelectorAll('button[data-d]'),function(b){b.onclick=function(){openDay(+b.dataset.d)}});show('vDays')}
+ $('dl').innerHTML=h;[].forEach.call($('dl').querySelectorAll('button[data-d]'),function(b){b.onclick=function(){unlockAudio();openDay(+b.dataset.d)}});if(DEMO)demoHome();show('vDays')}
 function openDay(n){DAY=window.WD.days[n];if(window.SIM&&window.SIM.add)window.SIM.add(DAY);$('dt').textContent=dlabel(n)+': '+DAY.title;
  $('sl').innerHTML=DAY.steps.map(function(s,i){return '<button data-i="'+i+'">'+(s.aud===0?'Background':s.aud+'. '+s.title)+'</button>'}).join('');
  [].forEach.call($('sl').querySelectorAll('button'),function(b){b.onclick=function(){loadStep(+b.dataset.i,true)}});show('vPlay');window.scrollTo(0,0);fit();setTimeout(fit,50);loadStep(0,true)}
@@ -75,21 +78,23 @@ function loadStep(i,play){saveNote();SI=i;var st=DAY.steps[i];PLAYING=false;AUD.
  $('nt').value=NOTES['d'+DAY.n+'s'+i]||'';$('ns').textContent='';loadNote()}
 var CC={};function cuesFor(n){if(!CC[n])CC[n]=fetch('audio/cues_d'+('0'+n).slice(-2)+'.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null});return CC[n]}
 
-function nextDayN(){var n=DAY.n+1;return window.WD.days[n]?n:0}
+var DBL={3:'Your test needs data from SAP. Read the request, reach the report on real SAP screens, save the file clearly and complete the extraction log.',12:'Thornfield access testing. Reach the user reports on real SAP screens, then test how new users are provisioned and how leavers are removed, and write a finding.',14:'Thornfield change management. Check on real SAP screens whether changes are allowed (SCC4 and SE06), then test the change sample and write a finding.'};
+function demoHome(){$('who').innerHTML='<a href="'+ENROL+'" target="_top">Enrol</a>';$('back').innerHTML='&larr; Demo lessons';var h='<div class="card"><h2 style="margin-top:0">Free demo: watch three real lessons</h2><p>These are three lessons from the SOX Tester Watch-Along. Press the button and the first lesson plays by itself, with a voice. <b>Turn your sound on.</b> Use Pause, Previous and Next whenever you like.</p><button class="btn big" id="dStart">&#9654; Start the demo</button>';DEMOD.forEach(function(n){var d=window.WD.days[n];h+='<div class="dcard"><h3>'+dlabel(n)+' &middot; '+d.title+' <span style="padding:1px 8px;border-radius:10px;background:#e8f1fb;color:#0b5cad;font-size:12px;font-weight:700">SAP screens</span></h3><p>'+DBL[n]+'</p><button class="btn alt" data-dd="'+n+'">Watch this lesson</button></div>'});h+='<p style="margin-top:14px">Like it? The full course has 41 lessons.</p><a class="cta" href="'+ENROL+'" target="_top">See the full course and enrol</a></div>';$('vDays').innerHTML=h;$('dStart').onclick=function(){unlockAudio();openDay(DEMOD[0])};[].forEach.call($('vDays').querySelectorAll('button[data-dd]'),function(b){b.onclick=function(){unlockAudio();openDay(+b.dataset.dd)}})}
+function nextDayN(){if(DEMO){var i=DEMOD.indexOf(DAY.n);return i>-1&&i<DEMOD.length-1?DEMOD[i+1]:0}var n=DAY.n+1;return window.WD.days[n]?n:0}
 function navState(){var last=SI===DAY.steps.length-1,nx=nextDayN();$('endc').classList.add('hide');
  $('bPrev').disabled=(SI===0);$('sc').textContent='Step '+(SI+1)+' of '+DAY.steps.length;$('bNext').classList.remove('go');
  if(last){$('bNext').innerHTML=nx?'Next day &#9197;':'End of Days built';$('bNext').disabled=!nx}else{$('bNext').innerHTML='Next step &#9197;';$('bNext').disabled=false}}
 function showEnd(){var nx=nextDayN(),h='<b>'+dlabel(DAY.n)+' complete.</b> ';
- h+=nx?'Next up: '+dlabel(nx)+', '+window.WD.days[nx].title+'<br>':'You have finished everything available so far. Well done.<br>';
+ h+=nx?'Next up: '+dlabel(nx)+', '+window.WD.days[nx].title+'<br>':(DEMO?'That was the free demo.<br>':'You have finished everything available so far. Well done.<br>');
  if(nx)h+='<button class="btn" id="eN">Start '+dlabel(nx)+'</button>';
- h+='<button class="btn alt" id="eR">Watch '+dlabel(DAY.n)+' again</button><button class="btn alt" id="eA">All days</button>';
+ h+='<button class="btn alt" id="eR">Watch '+dlabel(DAY.n)+' again</button><button class="btn alt" id="eA">'+(DEMO?'Demo lessons':'All days')+'</button>'+(DEMO?'<br><a class="cta" href="'+ENROL+'" target="_top">Enjoyed it? See the full course and enrol</a>':'');
  $('endc').innerHTML=h;$('endc').classList.remove('hide');
  if(nx)$('eN').onclick=function(){openDay(nx)};$('eR').onclick=function(){loadStep(0,true)};$('eA').onclick=function(){$('back').click()}}
 function draw(){var st=DAY.steps[SI],S=SIM.stateAt(st,CUES,T);$('stage').innerHTML=SIM.html(S)+curHtml(S);$('cap').textContent=S.cap||'';$('pf').style.width=Math.min(100,T/CUES.total*100)+'%'}
 function curHtml(S){if(!S.cur)return '';var el=$('stage').querySelector('[data-id="'+S.cur+'"]');var x=480,y=300;
  var tmp=document.createElement('div');tmp.innerHTML='';return '<div class="cursor'+(S.clickAge<.5?' click':'')+'" id="cur" data-t="'+S.cur+'">'+SIM.cursorSvg+'</div>'}
 function placeCursor(){var c=$('cur');if(!c)return;var el=$('stage').querySelector('[data-id="'+c.dataset.t+'"]');if(el){var r=el.getBoundingClientRect(),s=$('stage').getBoundingClientRect(),k=s.width/960;c.style.transition='none';c.style.left=((r.left-s.left)/k+Math.min(40,r.width/2))+'px';c.style.top=((r.top-s.top)/k+r.height/2)+'px'}}
-function setP(on){PLAYING=on;$('bPlay').innerHTML=on?'&#10074;&#10074; Pause':'&#9654; Play';if(on){if(T>=CUES.total-.05)T=0;LAST=performance.now();if(HAVEA){AUD.currentTime=T;AUD.playbackRate=SPD;AUD.play().catch(function(){})}requestAnimationFrame(tick)}else AUD.pause()}
+function setP(on){PLAYING=on;$('bPlay').innerHTML=on?'&#10074;&#10074; Pause':'&#9654; Play';if(on){if(T>=CUES.total-.05)T=0;LAST=performance.now();if(HAVEA){AUD.currentTime=T;AUD.playbackRate=SPD;AUD.play().catch(function(e){if(e&&e.name==='NotAllowedError'){setP(false)}})}requestAnimationFrame(tick)}else AUD.pause()}
 function tick(){if(!PLAYING)return;var now=performance.now();if(HAVEA&&!AUD.paused)T=AUD.currentTime;else T+=(now-LAST)/1000*SPD;LAST=now;
  if(T>=CUES.total){T=CUES.total;draw();placeCursor();setP(false);if(SI===DAY.steps.length-1){showEnd()}else if(!$('ap').checked)loadStep(SI+1,true);else{$('bNext').innerHTML='Continue to step '+(SI+2)+' of '+DAY.steps.length+' &#9197;';$('bNext').classList.add('go')}return}
  draw();placeCursor();requestAnimationFrame(tick)}
