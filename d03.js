@@ -1,7 +1,7 @@
 (function(){window.WD=window.WD||{days:{}};
 var day={n:3,title:'Prep: Route 1, extract it yourself',
 screens:{
- e1:{kind:'web:notes',app:'Extraction request',when:'Route 1',heading:'Request AC-02: user list with lock dates',static:[['System','Practice system, production copy'],['Report','User master list'],['Selection','All users, status Active or Locked'],['Output','CSV file, no changes after export']]},
+ e1:{kind:'web:notes',app:'Extraction request',when:'Route 1',heading:'Data request for test AC-02: user list with lock dates (how to extract: PRQ-01)',static:[['System','Practice system, production copy'],['Report','User master list'],['Selection','All users, status Active or Locked'],['Output','CSV file, no changes after export']]},
  x_easy:{kind:'shot',src:'SX-02_193_start'},x_sa38t:{kind:'shot',src:'SX-04_204_type_tcode',box:[56,50,232,40]},x_usrt:{kind:'shot',src:'SX-05_206_type_program',box:[163,207,375,31]},x_usel:{kind:'shot',src:'SX-05_207_stop_screen'},
  e1s:{kind:'nw:grid',app:'SAP report RSUSR002 (course data)',when:'User master list',heading:'Report parameters and result',sel:false,cols:['Parameter','Value'],rows:[{v:['Status','Active, Locked']},{v:['Valid on','04.12.2026']},{v:['Records returned','212']}],btns:[{id:'ex',label:'Export to CSV'}]},
  e2:{kind:'nw:grid',app:'File Explorer',when:'My Work',heading:'Saved with a clear name and date',sel:false,cols:['Name','Note'],rows:[{v:['AC02_UserList_2026-12-04.csv','Never edited after export']},{v:['AC02_Parameters_2026-12-04.png','Screenshot of the selection used']}]},

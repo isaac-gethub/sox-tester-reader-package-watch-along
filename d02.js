@@ -3,7 +3,7 @@ var q=function(who,text){return {who:who,text:text,me:who==='You'}};
 var UH=['User','Role','Dept','Status','','Check','Result'];
 var UR=[['U101','AP Clerk','Finance','Active','','',''],['U102','AP Clerk','Finance','Leaver','','',''],['U103','Buyer','Procurement','Active','','',''],['U104','Buyer','Procurement','Leaver','','',''],['U105','Admin','IT','Active','','',''],['U106','AP Clerk','Finance','Leaver','','',''],['U107','Analyst','Finance','Active','','','']];
 var LH=['HR leaver','Leave date','','System user','Locked on','Match'];
-var LR=[['U102','2026-09-30','','U101','','' ],['U104','2026-10-15','','U102','2026-10-02',''],['U106','2026-10-31','','U104','2026-11-20',''],['','','','U106','2026-11-03','']];
+var LR=[['U102','2026-09-30','','U101','','' ],['U104','2026-10-15','','U102','2026-10-02',''],['U106','2026-10-31','','U104','2026-11-20',''],['U108','2026-10-20','','U106','2026-11-03','']];
 var CH=['Change','Approved','Released','Working days'];
 var CR=[['CHG-701','2026-10-01','2026-10-08',''],['CHG-702','2026-10-05','2026-10-05',''],['CHG-703','2026-10-09','2026-10-20','']];
 var day={n:2,title:'Prep: Excel testing formulas',
@@ -23,8 +23,9 @@ steps:[
  {type:{f:'G3',s:'=COUNTIFS(D2:D8,"Leaver",C2:C8,"Finance")'},say:'Add a second condition with COUNTIFS: leavers in Finance.'},
  {fill:{G3:'2'},hl:['G3'],say:'Two.'},
  {go:'c1b',say:'Now match one list against another. HR says who left, the system says when they were locked.'},
- {type:{f:'F2',s:'=XLOOKUP(A2,D2:D5,E2:E5,"Not found")'},say:'Look up each leaver in the system list.'},
- {fill:{F2:'Not found'},hl:['F2','A2'],say:'The first leaver was never found in the system list. A lookup returns not found when there is no match. That is a result you must follow up, not ignore.'}]},
+ {type:{f:'F2',s:'=XLOOKUP(A2,$D$2:$D$5,$E$2:$E$5,"Not found")'},say:'Look up each leaver in the system list.'},
+ {fill:{F2:'2026-10-02'},hl:['A2','D3','E3','F2'],say:'The lookup finds the first leaver in the system list and returns the lock date, two days after the leave date.'},
+ {fill:{F3:'2026-11-20',F4:'2026-11-03',F5:'Not found'},hl:['A5','F5'],say:'Fill the formula down. The last leaver returns not found, because there is no match in the system list. That is a result you must follow up, not ignore.'}]},
 {title:'Business days',do:'Calculate working days between two dates, for example between a change approval and its release.',acts:[{go:'c2',say:'Tests often ask how long something took, in working days. Weekends do not count.'},
  {type:{f:'D2',s:'=NETWORKDAYS(B2,C2)-1'},say:'Use NETWORKDAYS between the approval date and the release date, then take off one, because it counts both the start day and the end day.'},
  {fill:{D2:'5',D3:'0',D4:'7'},hl:['D2','D3','D4'],say:'Five, zero and seven working days. The second change was released the same day it was approved, which may be a point to check.'}]},
